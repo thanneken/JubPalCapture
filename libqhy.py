@@ -79,7 +79,10 @@ class Qhyccd():
 				print("Setting gain to %s"%(self.config['gain']))
 				self.SetGain(self.config['gain'])
 		elif bytes(self.id).decode().startswith('QHY600'):
-			self.SetReadMode(0) # 600 read mode 0 is photographic
+			if self.config['gain'] > 30:
+				self.SetReadMode(5) # 600 read mode 0 is photographic, 1 is high gain mode, 2 is extend fullwell, 3 is extend fullwell 2cms (2x correlated multiple sampling), 4 is photography mode 2cms, 5 is high gain mode 2cms
+			else:
+				self.SetReadMode(4) # 600 read mode 0 is photographic, 1 is high gain mode, 2 is extend fullwell, 3 is extend fullwell 2cms (2x correlated multiple sampling), 4 is photography mode 2cms, 5 is high gain mode 2cms
 			self.SetOffset(30) # 600 offset starts at 30 (factory default?)
 			print("Setting gain to %s"%(self.config['gain']))
 			self.SetGain(self.config['gain'])
@@ -157,6 +160,7 @@ class Qhyccd():
 	""" Set camera gain """
 	def SetGain(self, gain):
 		self.sdk.SetQHYCCDParam(self.cam, CONTROL_ID.CONTROL_GAIN, c_double(gain))
+		print(f"Gain set to {gain}")
 
 	""" Set cooler """
 	def SetCooler(self,cool): # Cooler to -15

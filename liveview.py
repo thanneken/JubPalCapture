@@ -59,7 +59,8 @@ def initializeQhy():
 			roiY = 0
 		else:
 			print("Applying settings for QHY 600")
-			camera.SetGain(26)
+			camera.SetReadMode(1) # 600 read mode 0 is photographic, 1 is high gain mode, 2 is extend fullwell, 3 is extend fullwell 2cms (2x correlated multiple sampling), 4 is photography mode 2cms, 5 is high gain mode 2cms
+			camera.SetGain(56) # 25/26 for unity, 56 for high gain mode
 			height = 6388 # could get this from camera after set bin mode
 			width = 9576
 			binXY = 4
